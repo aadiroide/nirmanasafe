@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="description" content="NirmanaSafe — Zero-cloud Homeowner's Shield PWA for Indian home renovations. Calm Teal light UI, Hinglish-first, saved on your phone." />
+  <title>NirmanaSafe — Homeowner's Shield</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- ==================== HEADER ==================== -->
+    <header class="card app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+              <path d="M9.5 11.5l1.8 1.8 3.5-3.6" stroke="#99f6e4"/>
+            </svg>
+          </div>
+          <div style="min-width:0">
+            <div class="brand-title-row">
+              <h1 class="brand-title">NirmanaSafe</h1>
+              <span class="chip chip-emerald"><span class="dot"></span>Zero-Cloud · Phone Saved</span>
+            </div>
+            <p id="headerSub" class="brand-sub">2BHK Indiranagar, Bengaluru · Thekedar: Raju Bhaiya</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="installAppBtn" type="button" class="btn btn-emerald-soft" hidden>Install App</button>
+          <button id="openSettingsBtn" type="button" class="btn">Project Setup</button>
+          <button id="openPsychBtn" type="button" class="btn">Color Guide</button>
+          <button id="headerBotBtn" type="button" class="btn btn-primary">WhatsApp Chat</button>
+        </div>
+      </div>
+
+      <nav role="tablist" aria-label="NirmanaSafe Sections" class="tabs">
+        <button role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-tab="home" class="tab-btn active">
+          Ghar &amp; Safe Locker
+        </button>
+        <button role="tab" id="tab-auditor" aria-controls="panel-auditor" aria-selected="false" data-tab="auditor" class="tab-btn">
+          Bachat Checker
+        </button>
+        <button role="tab" id="tab-materials" aria-controls="panel-materials" aria-selected="false" data-tab="materials" class="tab-btn">
+          Maal Verification <span id="matAlertDot" class="dot-rose" title="1 brand mismatch alert"></span>
+        </button>
+        <button role="tab" id="tab-snags" aria-controls="panel-snags" aria-selected="false" data-tab="snags" class="tab-btn">
+          Final Check &amp; Warranty <span id="snagOpenCount" class="tab-badge tabular">3</span>
+        </button>
+        <button role="tab" id="tab-whatsapp" aria-controls="panel-whatsapp" aria-selected="false" data-tab="whatsapp" class="tab-btn">
+          WhatsApp (Thekedar)
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==================== MAIN ==================== -->
+    <main>
+      <!-- TAB 1: HOME & SAFE LOCKER -->
+      <section id="panel-home" role="tabpanel" aria-labelledby="tab-home" class="panel">
+        <div id="heroCard" class="hero">
+          <div>
+            <p id="heroKicker" class="hero-kicker">Namaste Rohan ji 👋 · Zero-Cloud Digital Umpire</p>
+            <h2 id="heroHeadline" class="hero-title">Aapka ghar 33% ready hai — agla step bas 2 minute ka hai.</h2>
+            <p id="heroSub" class="hero-sub">Saara data aapke phone par safely saved hai — bina kisi cloud ya monthly bill ke.</p>
+            <div class="hero-trust">
+              <span>🔒 Local Phone Storage</span>
+              <span>📍 Live Browser GPS</span>
+              <span>💬 Real WhatsApp Links</span>
+              <span>📄 JSON Backup Share</span>
+            </div>
+          </div>
+          <div id="heroCtaWrap" class="hero-cta"></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="kpi-top">
+              <span class="kpi-label">Safe Locker Balance</span>
+              <span class="chip chip-teal">Surakshit</span>
+            </div>
+            <p id="kpiSafe" class="kpi-val text-teal tabular">₹8,00,000</p>
+            <p id="kpiSafeSub" class="kpi-sub">Aapke OK ka wait kar raha hai</p>
+          </div>
+          <div class="card">
+            <div class="kpi-top">
+              <span class="kpi-label">Verified &amp; Paid</span>
+              <span class="chip chip-emerald">Done ✓</span>
+            </div>
+            <p id="kpiReleased" class="kpi-val tabular">₹3,40,000</p>
+            <p id="kpiReleasedSub" class="kpi-sub">2 of 6 stages clear</p>
+          </div>
+          <div class="card">
+            <div class="kpi-top">
+              <span class="kpi-label">Warranty Reserved (60d)</span>
+              <span class="chip chip-amber">Protected</span>
+            </div>
+            <p id="kpiHoldback" class="kpi-val text-amber tabular">₹1,00,000</p>
+            <p id="kpiHoldbackSub" class="kpi-sub">Handover ke 60 din baad tak lock</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h3 id="totalBudgetTitle" class="section-title">Aapke Ghar Ka Safar (Total: ₹12,40,000)</h3>
+              <p class="section-sub">Har stage clear hone par hi paisa aage badhega — ₹0 bina proof ka advance.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="printReportBtn" type="button" class="btn btn-sm">Print Report</button>
+              <button id="openAddMilestoneBtn" type="button" class="btn btn-sm btn-primary">+ Stage Add Karo</button>
+            </div>
+          </div>
+          <div id="journeyBar" class="journey-bar" role="img" aria-label="Renovation progress bar"></div>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch" style="background:#059669"></span> Done &amp; Paid</span>
+            <span class="legend-item"><span class="swatch" style="background:#d97706"></span> Check Pending</span>
+            <span class="legend-item"><span class="swatch" style="background:#0f766e"></span> Safe Locker</span>
+            <span class="legend-item"><span class="swatch" style="background:#78716c"></span> Warranty</span>
+            <span class="legend-item"><span class="swatch" style="background:#be123c"></span> Hold / Rework</span>
+          </div>
+        </div>
+
+        <div class="split-8-4">
+          <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+            <div class="section-head">
+              <h3 class="section-title">Stage-by-Stage Milestones</h3>
+              <span id="stageCountChip" class="chip chip-neutral">6 Stages</span>
+            </div>
+            <div id="milestoneList" class="stack"></div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+            <div class="section-head">
+              <h3 class="section-title">Taaza Updates</h3>
+              <button id="feedLangToggle" type="button" class="btn btn-sm">Hinglish / EN</button>
+            </div>
+            <div id="activityFeed" class="stack"></div>
+            <button id="goToWhatsappFromFeed" type="button" class="btn btn-emerald-soft btn-full">
+              WhatsApp Bot Try Karo →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: BACHAT CHECKER -->
+      <section id="panel-auditor" role="tabpanel" aria-labelledby="tab-auditor" class="panel" hidden>
+        <div class="split-4-8">
+          <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+            <div>
+              <h2 class="section-title">Bachat Checker (Bill &amp; Quote)</h2>
+              <p class="section-sub">Thekedar ka rate vs sahi market rate compare karein aur apna custom item bhi add karein.</p>
+            </div>
+            <div id="sampleQuotes" class="stack"></div>
+            <button id="openAddQuoteItemBtn" type="button" class="btn btn-primary btn-full">+ Apna Item Compare Karo</button>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+            <div class="section-head">
+              <div>
+                <span id="auditQuoteBadge" class="chip chip-teal" style="margin-bottom:6px;">2BHK Full Renovation BOQ</span>
+                <h3 class="section-title">Badhiya news! Humne bachat dhoond li 🎉</h3>
+              </div>
+              <button id="openNegotiateBtn" type="button" class="btn btn-primary">Polite Message Banao</button>
+            </div>
+
+            <div class="grid-3">
+              <div class="stat-box">
+                <p class="kpi-label">Estimate Amount</p>
+                <p id="auditQuoted" class="stat-val tabular">₹12,95,000</p>
+              </div>
+              <div class="stat-box fair">
+                <p class="kpi-label text-teal">Fair City Rate</p>
+                <p id="auditFair" class="stat-val text-teal tabular">₹11,42,000</p>
+              </div>
+              <div class="stat-box save">
+                <p class="kpi-label text-emerald">Aapki Pakki Bachat 🎉</p>
+                <p id="auditSaving" class="stat-val text-emerald tabular">₹1,53,000</p>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <div id="auditFilters" class="filter-strip">
+                <button type="button" data-af="all" class="pill-btn active">Sabhi</button>
+                <button type="button" data-af="overpriced" class="pill-btn">Bachat Chance</button>
+                <button type="button" data-af="missing" class="pill-btn">Brand Likhwao</button>
+                <button type="button" data-af="fair" class="pill-btn">Sahi Rate</button>
+              </div>
+              <span class="kpi-sub">India Reference Benchmark</span>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item &amp; Tip</th>
+                    <th class="text-right">Estimate Rate</th>
+                    <th class="text-right">Fair Range</th>
+                    <th class="text-right">Bachat</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="auditTableBody"></tbody>
+              </table>
+            </div>
+            <div id="auditMobileCards" class="mobile-audit-cards"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MAAL VERIFICATION -->
+      <section id="panel-materials" role="tabpanel" aria-labelledby="tab-materials" class="panel" hidden>
+        <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Maal Verification (Brand, Photo &amp; GPS)</h2>
+              <p class="section-sub">Real camera photo + GPS coordinates directly aapke phone browser mein save hote hain (no cloud!).</p>
+            </div>
+            <button id="openAddMaterialBtn" type="button" class="btn btn-primary">+ Delivery + Photo Add Karo</button>
+          </div>
+
+          <div class="toolbar">
+            <div id="matFilters" class="filter-strip">
+              <button type="button" data-mf="all" class="pill-btn active">All</button>
+              <button type="button" data-mf="mismatch" class="pill-btn">Dhyan Dein</button>
+              <button type="button" data-mf="verified" class="pill-btn">Verified</button>
+              <button type="button" data-mf="Civil" class="pill-btn">Civil</button>
+              <button type="button" data-mf="Electrical" class="pill-btn">Electrical</button>
+              <button type="button" data-mf="Plumbing" class="pill-btn">Plumbing</button>
+            </div>
+            <input id="matSearch" type="search" class="input" style="max-width:220px" placeholder="Brand search karein…" />
+          </div>
+
+          <div id="materialGrid" class="grid-cards"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: FINAL CHECK & WARRANTY -->
+      <section id="panel-snags" role="tabpanel" aria-labelledby="tab-snags" class="panel" hidden>
+        <div class="card">
+          <div class="section-head">
+            <div style="max-width:620px;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:5px;">
+                <h2 class="section-title">60-Din Warranty Comfort Shield</h2>
+                <span id="holdbackStatusPill" class="chip chip-amber">3 Chhote Kaam Baaki</span>
+              </div>
+              <p class="section-sub">Aakhri <strong id="hbAmountText" class="tabular">₹1,00,000</strong> handover ke 60 din baad tak reserved hai. Saare points "Done ✓" hone par hi release unlock hoga.</p>
+            </div>
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div class="text-right">
+                <p class="kpi-sub">Warranty Window</p>
+                <p id="warrantyDaysText" style="font-size:19px; font-weight:800; color:var(--teal)" class="tabular">42 din baaki</p>
+              </div>
+              <button id="releaseHoldbackBtn" type="button" class="btn btn-emerald" disabled>Release Final</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="toolbar" style="border-top:none; padding-top:0;">
+            <div id="snagFilters" class="filter-strip">
+              <button type="button" data-sf="all" class="pill-btn active">All</button>
+              <button type="button" data-sf="open" class="pill-btn">Baaki Hai</button>
+              <button type="button" data-sf="fixed" class="pill-btn">Theek Kiya</button>
+              <button type="button" data-sf="verified" class="pill-btn">Done ✓</button>
+            </div>
+            <button id="openAddSnagBtn" type="button" class="btn btn-primary">+ Naya Point Add Karo</button>
+          </div>
+          <div id="snagList" class="stack"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: WHATSAPP (THEKEDAR) -->
+      <section id="panel-whatsapp" role="tabpanel" aria-labelledby="tab-whatsapp" class="panel" hidden>
+        <div class="split-5-7">
+          <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+            <div>
+              <span class="chip chip-emerald" style="margin-bottom:8px;">Normal Internet · ₹0 API Fee</span>
+              <h2 class="section-title" style="font-size:18px;">Real WhatsApp Link + Respectful Bot Demo</h2>
+              <p class="section-sub" style="margin-top:6px;">Bina kisi paid WhatsApp Cloud API ke, neeche diye button se <strong>seedha thekedar ke asli WhatsApp par</strong> Hinglish/Hindi message bhej sakte ho — sirf normal internet se!</p>
+            </div>
+
+            <div>
+              <p class="field-label" style="margin-bottom:6px; font-size:12px;">Chat Bhasha:</p>
+              <div id="waLangSwitch" class="seg-switch">
+                <button type="button" data-walang="hinglish" class="seg-btn active">Hinglish</button>
+                <button type="button" data-walang="hindi" class="seg-btn">हिन्दी</button>
+                <button type="button" data-walang="en" class="seg-btn">English</button>
+              </div>
+            </div>
+
+            <a id="realWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-lg btn-full">
+              Asli WhatsApp Kholo (Raju Bhaiya) ↗
+            </a>
+            <p class="kpi-sub">Tip: Number change karne ke liye top-right <strong>Project Setup</strong> kholo.</p>
+
+            <div class="stat-box fair">
+              <p class="field-label text-teal">Live Sync Simulator</p>
+              <p class="kpi-sub" style="margin-top:4px; color:var(--teal-dark)">Right side phone mein tap karo aur dekho aapke local tabs kaise turant update hote hain.</p>
+              <p style="margin-top:8px; font-size:12px; font-weight:700; color:var(--teal)" id="waSyncCount">0 updates synced</p>
+            </div>
+          </div>
+
+          <div class="phone-wrap">
+            <div class="phone">
+              <div class="wa-header">
+                <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+                  <div class="wa-avatar">NS</div>
+                  <div style="min-width:0;">
+                    <p style="font-size:13.5px; font-weight:700;">NirmanaSafe Saathi ✓</p>
+                    <p id="waPhoneSub" style="font-size:12px; color:#ccfbf1;">Raju Bhaiya · Protected</p>
+                  </div>
+                </div>
+                <span style="font-size:12px; background:#115e59; padding:2px 8px; border-radius:999px;">Local</span>
+              </div>
+              <div id="waChatArea" class="wa-chat"></div>
+              <div class="wa-actions">
+                <p style="font-size:12px; color:var(--text-muted); font-weight:600;">Raju Bhaiya bankar tap karein:</p>
+                <div id="waQuickBtns" class="wa-btn-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <strong>NirmanaSafe</strong> · Zero-Cloud GitHub Pages PWA · Saara data aapke phone par locally saved hai.
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite" class="toast">
+    <span class="toast-dot"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Project Setup + Zero-Cloud Backup -->
+  <dialog id="settingsModal">
+    <form id="settingsForm" class="modal-body">
+      <div class="modal-head">
+        <div>
+          <p class="kpi-label text-teal">Apna Real Project Setup</p>
+          <h3 class="modal-title">Details &amp; Zero-Cloud Backup</h3>
+        </div>
+        <button type="button" class="close-btn" data-close="settingsModal" aria-label="Close">✕</button>
+      </div>
+
+      <div class="grid-2">
+        <label class="field"><span class="field-label">Aapka Naam</span><input id="setOwner" class="input" required /></label>
+        <label class="field"><span class="field-label">Flat / Ghar ka Naam</span><input id="setProject" class="input" required /></label>
+        <label class="field"><span class="field-label">Thekedar ka Naam</span><input id="setContractor" class="input" required /></label>
+        <label class="field"><span class="field-label">Thekedar WhatsApp (10 digit)</span><input id="setPhone" class="input" type="tel" maxlength="10" pattern="[0-9]{10}" placeholder="9876543210" /></label>
+      </div>
+      <div class="grid-2">
+        <label class="field"><span class="field-label">City</span><input id="setCity" class="input" required /></label>
+        <label class="field"><span class="field-label">Warranty Holdback Din</span><input id="setWarrantyDays" class="input" type="number" min="7" max="180" required /></label>
+      </div>
+
+      <div class="stat-box" style="display:flex; flex-direction:column; gap:9px;">
+        <p class="field-label">Zero-Cloud Share &amp; Backup (JSON File)</p>
+        <p class="kpi-sub">Pariwar ya NRI member ko WhatsApp par apna project file bhej kar bina kisi cloud ke sync karein.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="exportJsonBtn" type="button" class="btn btn-sm">Download Backup</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            Import Backup
+            <input id="importJsonInput" type="file" accept=".json,application/json" hidden />
+          </label>
+          <button id="resetDemoBtn" type="button" class="btn btn-sm btn-rose-soft">Reset Demo</button>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="settingsModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Details ✓</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Color & UX Psychology Guide -->
+  <dialog id="psychModal">
+    <div class="modal-body">
+      <div class="modal-head">
+        <div>
+          <p class="kpi-label text-teal">Design Science</p>
+          <h3 class="modal-title">Color &amp; UX Psychology</h3>
+        </div>
+        <button type="button" class="close-btn" data-close="psychModal" aria-label="Close">✕</button>
+      </div>
+      <div class="grid-2">
+        <div class="swatch-card"><span class="swatch-box" style="background:#0f766e"></span><div><strong>Calm Teal</strong><p class="kpi-sub">Bank Trust + Shanti</p></div></div>
+        <div class="swatch-card"><span class="swatch-box" style="background:#f8f7f4; border:1px solid #d6d3d1"></span><div><strong>Warm Ivory</strong><p class="kpi-sub">Ghar jaisa apnapan</p></div></div>
+        <div class="swatch-card"><span class="swatch-box" style="background:#d97706"></span><div><strong>Warm Amber</strong><p class="kpi-sub">Friendly attention</p></div></div>
+        <div class="swatch-card"><span class="swatch-box" style="background:#059669"></span><div><strong>Fresh Emerald</strong><p class="kpi-sub">Bachat &amp; Success</p></div></div>
+      </div>
+      <div class="stat-box" style="font-size:12.5px; color:var(--text-soft); display:flex; flex-direction:column; gap:6px;">
+        <p><strong>1. Hick's Law:</strong> Top par sirf 1 main button — confusion zero.</p>
+        <p><strong>2. Positive Framing:</strong> Dar ke badle "Aapki Pakki Bachat 🎉".</p>
+        <p><strong>3. Smart Safety Friction:</strong> Payment release par 3 tick confirmations.</p>
+        <p><strong>4. Two-Sided Empathy:</strong> Thekedar ko izzat dene wala WhatsApp UX.</p>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn btn-primary" data-close="psychModal">Samajh Aa Gaya ✓</button></div>
+    </div>
+  </dialog>
+
+  <!-- Release Escrow Modal -->
+  <dialog id="releaseModal">
+    <div class="modal-body">
+      <div class="modal-head">
+        <div>
+          <p class="kpi-label text-teal">Safe Verification Check</p>
+          <h3 id="rmTitle" class="modal-title">Stage Verification</h3>
+        </div>
+        <button type="button" class="close-btn" data-close="releaseModal" aria-label="Close">✕</button>
+      </div>
+      <div class="stat-box" style="display:flex; flex-direction:column; gap:10px;">
+        <p class="field-label">Safety ke liye ye 3 baatein tick karein:</p>
+        <label class="check-box"><input type="checkbox" class="rm-check" /><span>Site par agreed kaam aur brand quality check ho chuki hai.</span></label>
+        <label class="check-box"><input type="checkbox" class="rm-check" /><span>GPS proof photo/video sahi aur aaj ke date ka hai.</span></label>
+        <label class="check-box"><input type="checkbox" class="rm-check" /><span>Main <strong id="rmAmountInline" class="tabular">₹0</strong> payout mark karne ke liye ready hoon.</span></label>
+      </div>
+      <div class="modal-foot between">
+        <button id="rmDisputeBtn" type="button" class="btn btn-rose-soft">Hold / Rework Bolo</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn" data-close="releaseModal">Cancel</button>
+          <button id="rmConfirmBtn" type="button" class="btn btn-primary" disabled>Mark Paid</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Receipt Modal -->
+  <dialog id="receiptModal">
+    <div class="modal-body">
+      <div class="modal-head">
+        <div>
+          <p class="kpi-label text-emerald">Verified Record Receipt ✓</p>
+          <h3 id="recTitle" class="modal-title"></h3>
+        </div>
+        <button type="button" class="close-btn" data-close="receiptModal" aria-label="Close">✕</button>
+      </div>
+      <div id="recDetails" class="stat-box stack" style="gap:8px; font-size:12.5px;"></div>
+      <div class="modal-foot">
+        <a id="recWaShareBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-emerald-soft">WhatsApp Receipt Bhejo ↗</a>
+        <button type="button" class="btn btn-primary" data-close="receiptModal">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Add Milestone Modal -->
+  <dialog id="addMilestoneModal">
+    <form id="addMilestoneForm" class="modal-body">
+      <div class="modal-head">
+        <h3 class="modal-title">Naya Stage Add Karo</h3>
+        <button type="button" class="close-btn" data-close="addMilestoneModal" aria-label="Close">✕</button>
+      </div>
+      <label class="field"><span class="field-label">Stage Name</span><input id="msNameInput" class="input" required placeholder="jaise: False Ceiling & LED Lights" /></label>
+      <div class="grid-2">
+        <label class="field"><span class="field-label">Amount (₹)</span><input id="msAmtInput" class="input" type="number" min="1000" required placeholder="75000" /></label>
+        <label class="field"><span class="field-label">Target Date</span><input id="msDateInput" class="input" placeholder="Est. 20 Feb 2027" /></label>
+      </div>
+      <label class="field"><span class="field-label">Check Note</span><input id="msNoteInput" class="input" placeholder="Brand & level check ke baad paisa" /></label>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="addMilestoneModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add Stage</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Add Quote Item Modal -->
+  <dialog id="addQuoteItemModal">
+    <form id="addQuoteItemForm" class="modal-body">
+      <div class="modal-head">
+        <h3 class="modal-title">Custom Bill Item Check Karo</h3>
+        <button type="button" class="close-btn" data-close="addQuoteItemModal" aria-label="Close">✕</button>
+      </div>
+      <label class="field"><span class="field-label">Item &amp; Brand</span><input id="qiName" class="input" required placeholder="jaise: Asian Paints Primer (40L)" /></label>
+      <div class="grid-2">
+        <label class="field"><span class="field-label">Thekedar Quote Total (₹)</span><input id="qiQuoted" class="input" type="number" min="1" required placeholder="18000" /></label>
+        <label class="field"><span class="field-label">Fair Market Total (₹)</span><input id="qiFair" class="input" type="number" min="1" required placeholder="13500" /></label>
+      </div>
+      <label class="field"><span class="field-label">Note / Spec Check</span><input id="qiNote" class="input" placeholder="e.g., Dealer rate se compare kiya" /></label>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="addQuoteItemModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Calculate Bachat</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Add Material Modal (Real Camera + GPS!) -->
+  <dialog id="addMatModal">
+    <form id="addMatForm" class="modal-body">
+      <div class="modal-head">
+        <h3 class="modal-title">Delivery + Photo Add Karo</h3>
+        <button type="button" class="close-btn" data-close="addMatModal" aria-label="Close">✕</button>
+      </div>
+      <label class="field"><span class="field-label">Item &amp; Agreed Brand</span><input id="matNameInput" class="input" required placeholder="jaise: UltraTech OPC 53" /></label>
+      <div class="grid-2">
+        <label class="field"><span class="field-label">Category</span><select id="matCatInput" class="select"><option>Civil</option><option>Electrical</option><option>Plumbing</option><option>Finishing</option></select></label>
+        <label class="field"><span class="field-label">Quantity</span><input id="matQtyInput" class="input" required placeholder="40 bags" /></label>
+      </div>
+      <label class="field"><span class="field-label">Check Status</span><select id="matStatusInput" class="select"><option value="verified">Bilkul Sahi Brand &amp; Qty ✓</option><option value="mismatch">Alag Brand / Kam Maal (Dhyan Dein)</option></select></label>
+      <label class="field"><span class="field-label">Real Site Photo (Compressed locally)</span><input id="matPhotoInput" class="input" type="file" accept="image/*" capture="environment" /></label>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <span id="gpsPreview" class="kpi-sub">📍 GPS: Not captured yet</span>
+        <button id="captureGpsBtn" type="button" class="btn btn-sm">Get Live GPS</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="addMatModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Locally ✓</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Add Snag Modal -->
+  <dialog id="addSnagModal">
+    <form id="addSnagForm" class="modal-body">
+      <div class="modal-head">
+        <h3 class="modal-title">Naya Point Add Karo</h3>
+        <button type="button" class="close-btn" data-close="addSnagModal" aria-label="Close">✕</button>
+      </div>
+      <label class="field"><span class="field-label">Kya theek karwana hai?</span><input id="snagTitleInput" class="input" required placeholder="jaise: Kitchen tap se halki leak" /></label>
+      <div class="grid-2">
+        <label class="field"><span class="field-label">Room</span><select id="snagRoomInput" class="select"><option>Master Bath</option><option>Kitchen</option><option>Living Room</option><option>Balcony</option><option>Bedroom 2</option></select></label>
+        <label class="field"><span class="field-label">Priority</span><select id="snagSevInput" class="select"><option value="High">Zaroori</option><option value="Medium" selected>Normal</option><option value="Low">Chhota</option></select></label>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="addSnagModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Point</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Polite Negotiation Message Modal -->
+  <dialog id="negotiateModal">
+    <div class="modal-body">
+      <div class="modal-head">
+        <div>
+          <p class="kpi-label text-teal">Rishta Bana Rahe, Rate Sahi Ho</p>
+          <h3 class="modal-title">WhatsApp Message Ready</h3>
+        </div>
+        <button type="button" class="close-btn" data-close="negotiateModal" aria-label="Close">✕</button>
+      </div>
+      <div id="negLangSwitch" class="seg-switch">
+        <button type="button" data-nl="hinglish" class="seg-btn active">Hinglish</button>
+        <button type="button" data-nl="hindi" class="seg-btn">हिन्दी</button>
+        <button type="button" data-nl="en" class="seg-btn">English</button>
+      </div>
+      <textarea id="negotiateText" rows="8" class="textarea" readonly></textarea>
+      <div class="modal-foot">
+        <button id="copyNegBtn" type="button" class="btn">Copy</button>
+        <a id="sendNegWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">Send on WhatsApp ↗</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
